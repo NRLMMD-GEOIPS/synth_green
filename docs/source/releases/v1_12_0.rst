@@ -56,7 +56,7 @@ Update to standard installation
   new: synth_green/_version.py
   new: synth_green/__init__.py
   removed: VERSION
-  
+
 Documentation Updates
 =====================
 
