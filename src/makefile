@@ -1,14 +1,5 @@
-# # # Distribution Statement A. Approved for public release. Distribution unlimited.
-# # #
-# # # Author:
-# # # Naval Research Laboratory, Marine Meteorology Division
-# # #
-# # # This program is free software: you can redistribute it and/or modify it under
-# # # the terms of the NRLMMD License included with this program. This program is
-# # # distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# # # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the included license
-# # # for more details. If you did not receive the license, for more information see:
-# # # https://github.com/U-S-NRL-Marine-Meteorology-Division/
+# # # This source code is subject to the license referenced at
+# # # https://github.com/NRLMMD-GEOIPS.
 
 REPO_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 REPO_DIR:=$(shell dirname $(realpath $(REPO_DIR)))
@@ -93,7 +84,7 @@ $(FORTRAN_UTILS_LIB)/clip.o:
 $(LIB)/lib%.so: %.f90
 	mkdir -p $(INC) $(LIB)
 	touch $(LIB)/__init__.py
-	f2py $(F2PCFLAGS) -m lib$* -c $?
+	f2py $(F2PCFLAGS) -m lib$* -c $^
 	mv lib$**.so $(LIB)/lib$*.so
 
 $(LIB)/%.o: %.f90
